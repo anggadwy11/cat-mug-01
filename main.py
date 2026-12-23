@@ -23,6 +23,11 @@ def main() -> int:
     if size > MAX_BYTES:
         print(f"picture too large: {size} bytes", file=sys.stderr)
         return 1
+    with open(source, "rb") as handle:
+        header = handle.read(3)
+    if header != b"\xff\xd8\xff":
+        print("picture is not a JPEG", file=sys.stderr)
+        return 1
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
     destination = os.path.join(output_dir, "entry.png")
